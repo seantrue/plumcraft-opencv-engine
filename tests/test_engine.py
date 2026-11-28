@@ -31,9 +31,9 @@ def test_the_demo_runs_every_node(demo):
 
 
 def test_the_cartoon_group_is_the_cartoon_node_in_steps(engine):
-    """`examples/cartoon.json`: every node runs, and its steps, followed by hand with the values in
+    """`examples/cartoon.plum`: every node runs, and its steps, followed by hand with the values in
     the file, look like the Cartoon node: close, not equal, as it works in floats and the node in 8 bits."""
-    graph = json.loads((Path(__file__).parents[1] / "examples" / "cartoon.json").read_text("utf-8"))
+    graph = json.loads((Path(__file__).parents[1] / "examples" / "cartoon.plum").read_text("utf-8"))
     conn = Local(OpencvEngine)
     try:
         assert Run(conn, graph, "cartoon").states() == {n: "done" for n in graph["nodes"]}
