@@ -10,6 +10,26 @@ Direction: an OpenCV engine for PlumCraft, as a separate process. The maintainer
 
 ## Contributions
 
+### 2026-11-28 — OpenCL by an environment variable (Claude Fable 5.2)
+
+The maintainer had tried turning OpenCL on wherever a machine has it, uncommitted, and on being told that results could then differ between machines under one memo key, said: "Make the OpenCL usage depend on an environment variable". `OPENCV_ENGINE_OPENCL` (1, true, yes or on) turns it on where there is one; unset, it is off as before. With it on, the memo salt gains `+opencl`, the AI's addition, so a result made on a GPU is never served as one made without (~10 LOC in `__init__.py`, two tests that start a fresh process each way, a README section). Checked on a Mac, which has OpenCL; no machine without OpenCL was tried, and whether any node's pixels do differ with it on was not measured.
+
+### 2026-11-28 — On the released SDK 0.3 (PlumCraft 0.8.0), with acknowledgements (Claude Opus 5.5)
+
+**What the maintainer asked for:** "External engines (opencv, for instance) need to be brought up to date with the new engine spec." Then: "fix b181, then FR7". How far each engine should go was not settled; the controlling session read it as: the released SDK, the tests and conformance passing on it, and what the spec now asks of an engine where it is small, with anything larger written up as a proposal.
+
+**What the AI did:**
+- `pyproject.toml`, `uv.lock`: `plumcraft-engine>=0.3,<0.4` from PyPI, in place of the git pin to PlumCraft `34f6aea` (SDK 0.2.0); `pyuncommonkit` 0.2.0 to 0.3.0. Releases only, no git or path source.
+- `src/opencv_engine/__init__.py` (+3): `acknowledgements = ("plumcraft-engine", "opencv-python-headless")`, so the engine answers the `acknowledgements` operation and the editor's Acknowledgements window lists OpenCV (with the third-party licences its wheel bundles, 180 Ki characters), NumPy, Pillow, blake3, pyuncommonkit and the SDK.
+- `tests/test_engine.py` (+15): hello offers `acknowledgements`, and the operation names the SDK, OpenCV and NumPy, each group with a licence and a text.
+- `tests/golden/schema.json` (+29, regenerated): SDK 0.3 adds the building block `seq.flatten` (Flatten, for nested lists); nothing else in the catalogue moved.
+- From a fresh `plumcraft-engine new` (SDK 0.3.0): `scripts/serve` and the PyCharm "Serve (HTTP 7311)" configuration now pass `--token-file .engine-token` (~4 LOC), and the README says so (+5 −2); `tests/conftest.py` anchors the demo's relative paths as the editor does (+5 −2); `__main__.py`'s docstring and `_plumcraft.sh`'s message as generated now.
+- **Capabilities, per the spec's 0.8.0 additions:** `acknowledgements` taken up (above). `lists.nested` and `view.derive` come free from the SDK host, which lists both for every engine. `output.save.question` comes free too: the SDK's PNG and JPEG formats ask about an ARRAY not shaped like a picture, and this engine's results are ARRAYs.
+
+**Defects found:** `scripts/serve`, the README and the PyCharm configuration served HTTP with no token and said "no token", which the SDK already refused at the old pin (`an HTTP engine needs a token`); the script couldn't have started the engine. Caught by comparing with a freshly generated engine, then running the old command.
+
+**Checked** (fresh scratch store each run, `COMMONKIT_HASH=b3`): before any change, 50 passed on the old pin; after, `uv run pytest` 51 passed, `ruff check` and `ruff format --check` clean; `scripts/conform`: `plumcraft-engine check` 14 of 14 cases, and `plumcraft conform` (a PlumCraft release build from 2026-11-25) 18 of 18. The new test failed before the attribute was added (checked on atlas-engine, the same test). `scripts/serve` was started once with the token and answered `acknowledgements` over HTTP (checked on atlas-engine). Not run: the editor, Windows.
+
 ### 2026-11-13 — The SDK pin moved to PlumCraft 0.7.0: commonkit's hash switch (Claude Opus 5.5)
 
 **What the maintainer asked for:** the commonkit hash facade, layer 3 (plum `docs/plans/2026-11-12-commonkit-hash-facade.md` §3.8, the maintainer's D23 1a): move the PlumCraft dependents onto the release that hashes through commonkit's facade, so every handle is in one algorithm, chosen by commonkit's `HASH` (the store's `.policy.json`, then `COMMONKIT_HASH`, then `b3`).
