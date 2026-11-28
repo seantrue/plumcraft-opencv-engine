@@ -1,10 +1,10 @@
 [project]
 name = "opencv-engine"
-version = "0.1.0"
+version = "0.1.1"
 description = "OpenCV: a PlumCraft engine"
 requires-python = ">=3.12"
 license = "MIT OR Apache-2.0"
-dependencies = ["plumcraft-engine>=0.3,<0.4", "opencv-python-headless==4.14.0.94"]
+dependencies = ["plumcraft-engine>=0.3.1,<0.4", "opencv-python-headless==4.14.0.94"]
 
 [project.scripts]
 opencv-engine = "opencv_engine.__main__:main"
@@ -38,7 +38,7 @@ pythonpath = ["src"]
 # What `plumcraft-engine nodes`, `run` and `check` use here.
 [tool.plumcraft]
 engine = "opencv_engine:OpencvEngine"
-demo = "examples/demo.json"
+demo = "examples/demo.plum"
 
 [tool.plumcraft.conformance]
 slow = "opencv.slow"

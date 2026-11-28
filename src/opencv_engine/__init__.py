@@ -731,7 +731,7 @@ class OpencvEngine(Engine):
         smoothing: Annotated[int, Range(1, 14, invalid="clamp"), Port(tooltip="Bilateral passes")] = 7,
         outline: Annotated[int, Range(3, 99, invalid="clamp"), Port(tooltip="Adaptive threshold's neighbourhood: larger gives bolder outlines")] = 9,
     ) -> Array:
-        """A drawing from a photo: flattened colour with dark outlines. `examples/cartoon.json` is the same steps as a group you can open and change."""
+        """A drawing from a photo: flattened colour with dark outlines. `examples/cartoon.plum` is the same steps as a group you can open and change."""
         a = colour_u8(picture_in)
         h, w = a.shape[:2]
         flat = a

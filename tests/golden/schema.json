@@ -440,7 +440,7 @@
         "OpenCV",
         "Photo"
       ],
-      "description": "A drawing from a photo: flattened colour with dark outlines. `examples/cartoon.json` is the same steps as a group you can open and change.",
+      "description": "A drawing from a photo: flattened colour with dark outlines. `examples/cartoon.plum` is the same steps as a group you can open and change.",
       "display": "Cartoon",
       "family": "opencv",
       "id": "opencv.cartoon",
