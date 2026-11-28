@@ -4,6 +4,7 @@ H × W × 3 in RGB or H × W for one channel, so they cross to any engine unchan
 on this node, not a crash (`cv`); a C++ crash can't be caught, so run this engine as a process,
 as `plumcraft-engine.toml` does."""
 
+import os
 import time
 from pathlib import Path
 from typing import Annotated, Any, Literal, NamedTuple
@@ -15,8 +16,11 @@ from plumcraft_engine.arrays import thumb
 
 __version__ = "0.1.0"
 
-# Results must not depend on a machine's GPU.
-cv2.ocl.setUseOpenCL(False)
+# OpenCL is off unless OPENCV_ENGINE_OPENCL asks for it ("1", "true", "yes" or "on"): by default
+# results do not depend on a machine's GPU. Asked for, it is used where the machine has it, and the
+# memo salt says so (below), so a result made on a GPU is never served as one made without.
+OPENCL = os.environ.get("OPENCV_ENGINE_OPENCL", "").strip().lower() in ("1", "true", "yes", "on") and cv2.ocl.haveOpenCL()
+cv2.ocl.setUseOpenCL(OPENCL)
 
 # The largest side a node makes, and the most pixels a picture may have here.
 MAX_SIDE = 16384
@@ -192,6 +196,8 @@ class OpencvEngine(Engine):
     family = "opencv"
     # Every building block (Vary, sequences, files), as ANY ports.
     building_blocks = True
+    # With OpenCL on, results get a memo of their own.
+    salt = f"py:opencv+{__version__}+opencl" if OPENCL else None
     # Its version joins the memo salt: an upgrade never serves an old result.
     dependencies = ("opencv-python-headless",)
     # The licences of what it is built from, and of what those require, for the editor's

@@ -109,3 +109,7 @@ A source is for working here only: the wheel still names the PyPI release, whate
 ## Licence
 
 MIT or Apache 2.0, at your option: `LICENSE-MIT`, `LICENSE-APACHE`. As PlumCraft.
+
+## OpenCL
+
+OpenCL is off by default, so results do not depend on a machine's GPU. Set `OPENCV_ENGINE_OPENCL=1` (or `true`, `yes`, `on`) in the engine's environment to use it where the machine has it. Results made that way get a memo of their own, so they are never served as results made without it.

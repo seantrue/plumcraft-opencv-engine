@@ -10,6 +10,10 @@ Direction: an OpenCV engine for PlumCraft, as a separate process. The maintainer
 
 ## Contributions
 
+### 2026-11-28 — OpenCL by an environment variable (Claude Fable 5.2)
+
+The maintainer had tried turning OpenCL on wherever a machine has it, uncommitted, and on being told that results could then differ between machines under one memo key, said: "Make the OpenCL usage depend on an environment variable". `OPENCV_ENGINE_OPENCL` (1, true, yes or on) turns it on where there is one; unset, it is off as before. With it on, the memo salt gains `+opencl`, the AI's addition, so a result made on a GPU is never served as one made without (~10 LOC in `__init__.py`, two tests that start a fresh process each way, a README section). Checked on a Mac, which has OpenCL; no machine without OpenCL was tried, and whether any node's pixels do differ with it on was not measured.
+
 ### 2026-11-28 — On the released SDK 0.3 (PlumCraft 0.8.0), with acknowledgements (Claude Opus 5.5)
 
 **What the maintainer asked for:** "External engines (opencv, for instance) need to be brought up to date with the new engine spec." Then: "fix b181, then FR7". How far each engine should go was not settled; the controlling session read it as: the released SDK, the tests and conformance passing on it, and what the spec now asks of an engine where it is small, with anything larger written up as a proposal.

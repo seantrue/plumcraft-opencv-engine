@@ -64,3 +64,28 @@ def test_the_acknowledgements_list_what_it_is_built_from():
     names = {p["name"].lower() for g in ack["groups"] for p in g["packages"]}
     assert {"plumcraft-engine", "opencv-python-headless", "numpy"} <= names
     assert all(g["licence"] and g["text"].strip() for g in ack["groups"])
+
+
+def _opencl(value):
+    """What a fresh process does with OPENCV_ENGINE_OPENCL set to `value` (None: not set)."""
+    import subprocess
+    import sys
+
+    env = {k: v for k, v in os.environ.items() if k != "OPENCV_ENGINE_OPENCL"}
+    if value is not None:
+        env["OPENCV_ENGINE_OPENCL"] = value
+    code = "import cv2, opencv_engine as e; print(cv2.ocl.haveOpenCL(), cv2.ocl.useOpenCL(), e.OPENCL, e.OpencvEngine.salt)"
+    have, use, flag, salt = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, check=True).stdout.split()
+    return have == "True", use == "True", flag == "True", salt
+
+
+def test_opencl_is_off_unless_the_environment_asks_for_it():
+    for value in (None, "", "0", "no", "nonsense"):
+        _, use, flag, salt = _opencl(value)
+        assert (use, flag, salt) == (False, False, "None"), value
+
+
+def test_opencl_asked_for_is_used_where_there_is_one_and_gets_its_own_memo():
+    have, use, flag, salt = _opencl("1")
+    assert use == flag == have
+    assert (salt == "None") != have and (not have or salt.endswith("+opencl"))
