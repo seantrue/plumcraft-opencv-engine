@@ -50,7 +50,7 @@ The editor starts this engine from `plumcraft-engine.toml` and opens the demo. `
 
 To have every editor offer this engine, `scripts/install`, then Engine › Reload Engine List in one already running. The Engine menu lists it with two hostings, a process and HTTP. It can run beside other engines too: Engine › Add Engine.
 
-To debug, or to reach an engine on another machine, serve it yourself and attach: `scripts/serve`, then Engine › Attach…, `http://127.0.0.1:7311`, no token.
+To debug, or to reach an engine on another machine, serve it yourself and attach: `scripts/serve`, then Engine › Attach…, `http://127.0.0.1:7311`, with the token from `.engine-token`, which `scripts/serve` makes on first use and git ignores. An HTTP engine always needs a token, on loopback too: a web page you have open can reach loopback.
 
 ## PyCharm
 
@@ -97,11 +97,14 @@ The PlumCraft SDK's `python/README.md` lists every annotation.
 
 ## The SDK
 
-`pyproject.toml` pins the PlumCraft SDK to a commit of PlumCraft's `headless-write-files` branch, which has what this engine needs (`register`, among others), until `plumcraft-engine` has a release with it. To work against a PlumCraft checkout instead, point the source at it:
+`pyproject.toml` takes the SDK from PyPI: `plumcraft-engine>=0.3,<0.4`, the release that has nested lists, derived views, Save Result's question and acknowledgements. To work against a PlumCraft checkout instead, add a source for it:
 
 ```toml
+[tool.uv.sources]
 plumcraft-engine = { path = "../plumcraft/python", editable = true }
 ```
+
+A source is for working here only: the wheel still names the PyPI release, whatever `[tool.uv.sources]` says.
 
 ## Licence
 

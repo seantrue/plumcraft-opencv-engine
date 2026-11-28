@@ -18,6 +18,6 @@ find_plumcraft() {
             return
         fi
     done
-    echo "no $name: in the PlumCraft checkout, cargo build --release -p plumcraft-cli -p plumcraft-editor" >&2
+    echo "no $name: cargo install plumcraft plumcraft-editor, or set PLUMCRAFT_HOME to a PlumCraft checkout" >&2
     exit 2
 }

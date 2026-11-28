@@ -5,7 +5,7 @@ import json
 import os
 from pathlib import Path
 
-from plumcraft_engine.cli import Local
+from plumcraft_engine.cli import Local, hello
 from plumcraft_engine.conformance import Run
 
 from opencv_engine import OpencvEngine
@@ -50,3 +50,17 @@ def test_the_cartoon_group_is_the_cartoon_node_in_steps(engine):
     node = engine.cartoon(source, 2, 3, v["lines"]["size"])
     assert steps.shape == node.shape
     assert abs(steps - node).mean() < 0.05, abs(steps - node).mean()
+
+
+def test_the_acknowledgements_list_what_it_is_built_from():
+    """The editor's Acknowledgements window: hello offers the capability, and the operation answers
+    the licences of the SDK, of what the engine is built from, and of what those require."""
+    conn = Local(OpencvEngine)
+    try:
+        assert "acknowledgements" in hello(conn)["caps"]
+        ack = conn.call("acknowledgements", {})
+    finally:
+        conn.close()
+    names = {p["name"].lower() for g in ack["groups"] for p in g["packages"]}
+    assert {"plumcraft-engine", "opencv-python-headless", "numpy"} <= names
+    assert all(g["licence"] and g["text"].strip() for g in ack["groups"])

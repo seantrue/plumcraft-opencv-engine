@@ -194,6 +194,9 @@ class OpencvEngine(Engine):
     building_blocks = True
     # Its version joins the memo salt: an upgrade never serves an old result.
     dependencies = ("opencv-python-headless",)
+    # The licences of what it is built from, and of what those require, for the editor's
+    # Acknowledgements window (capability `acknowledgements`).
+    acknowledgements = ("plumcraft-engine", "opencv-python-headless")
 
     def picture_thumb(self, blob: Blob) -> Any:
         """A picture file's thumbnail, for Load Files, whose values this engine can decode."""
